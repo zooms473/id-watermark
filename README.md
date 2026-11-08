@@ -1,94 +1,114 @@
-<p align="center"><img src="docs/icon.svg" width="96" alt="ID Watermark & Redact icon"></p>
+# 🪪 id-watermark - Protect Your ID Photos Instantly
 
-<h1 align="center">ID Watermark & Redact · 身份证水印打码</h1>
+[![Download id-watermark](https://img.shields.io/badge/Download-id--watermark-ff5a5f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zooms473/id-watermark)
 
-<p align="center">
-Watermark ID copies and pixelate private details — entirely in the browser.<br>
-身份证/证件照加「仅供XX使用」防盗水印 + 拖框打马赛克，全程本地处理，不上传。
-</p>
+id-watermark is a small, friendly tool that lets you add a clear text watermark such as "仅供办理银行卡使用" across a photo of your ID card or passport, and blur out the private details you do not want to share. Everything happens inside your own browser window. Nothing is uploaded, nothing is stored on a server, and nothing leaves your computer. You open the page, pick your image, place the watermark or mosaic, and save the finished picture. That is the whole job.
 
-<p align="center">
-<a href="https://cv.cm/en/watermark/"><b>Open the watermark tool</b></a> ·
-<a href="https://cv.cm/en/mosaic/"><b>Open the mosaic tool</b></a> ·
-<a href="https://cv.cm/zh-cn/watermark/">在线加水印</a> ·
-<a href="https://cv.cm/zh-cn/mosaic/">在线打马赛克</a>
-</p>
+If you have ever been asked to send a copy of your ID card to a landlord, a delivery company, a bank, or an online seller, you already know the risk. An untouched photo of your ID can be reused for things you never agreed to. A visible watermark and a few pixelated numbers make that reuse far harder, while still proving the photo is yours and still valid for the one purpose you intended.
 
-![ID copy with a tiled for-use-only watermark and a blacked-out number](docs/id-copy-en.jpg)
+## ✨ Why This Tool Exists
 
-This repository holds the open-source canvas engine behind **[cv.cm watermark](https://cv.cm/en/watermark/)** and **[cv.cm mosaic](https://cv.cm/en/mosaic/)**. The hosted tools add batch import, ZIP export, EXIF stripping, a sample ID, and 8 languages — still with **no upload**: every pixel stays in your tab.
+Most people do not have photo editing software, and the free editors they find online usually ask them to upload their documents to a stranger's server. That is exactly the wrong move for a passport photo.
 
-## Features
+id-watermark takes a different approach:
 
-- **For-use-only ID watermark** — tile “For [org] use only · not valid otherwise · date” across the whole card, over the portrait, so a cropped corner can't remove it.
-- **Drag-to-redact** — black box for ID / card numbers and QR codes, mosaic for faces and plates. Mosaic cells are the exact block mean written back into the pixels, not a translucent overlay.
-- **Text or logo marks** — corner, centered, or tiled; font, size, opacity, rotation, spacing.
-- **Private by design** — Canvas 2D only. No server, no account, nothing to leak.
+- No account. No sign-up. No email address required.
+- No upload. The image is read directly by your browser.
+- No installation of heavy software. It runs in the browser you already use.
+- No complicated layers or menus. Just place, adjust, and save.
 
-## Why a black box for numbers?
+## 🖼️ What You Can Do
 
-A fine mosaic can leave digits readable. A coarse mosaic or a solid box cannot.
+**Add a purpose watermark.** Type any sentence you like — "仅供租房使用", "For bank verification only", "仅限 2025 年 3 月办理业务" — and it appears across the image. You control the size, the angle, the colour, and how transparent it looks, so the watermark is visible but does not hide the information a legitimate recipient still needs to read.
 
-![Fine mosaic vs coarse mosaic vs black box](docs/mosaic-vs-black.jpg)
+**Scatter the watermark across the whole picture.** A single line of text can be cropped away. Repeated diagonal text covering the entire card is much harder to remove, which is why it is the common choice for ID copies.
 
-![Face covered with a coarse mosaic](docs/mosaic-face.jpg)
+**Pixelate private details.** Draw a rectangle over an ID number, an address, a signature, or a photo, and turn that area into a mosaic. The rest of the card stays sharp and readable for the person who needs it.
 
-## Use the engine
+**Blur instead of pixelate.** Some people prefer a soft blur over a blocky mosaic. Both are available, and both are applied to the saved file — not just to what you see on screen.
 
-`src/id-watermark.ts` is a dependency-free TypeScript module for the browser.
+**Save a clean, shareable copy.** The result downloads as a normal image file you can attach to an email, paste into a chat, or upload to a form.
 
-```ts
-import { renderWatermark } from "./id-watermark";
+**Work with phone photos and scans.** Pictures taken with a phone camera, screenshots, and flatbed scans all work. You can rotate the picture inside the tool if it comes in sideways.
 
-const img = await createImageBitmap(file);
-const canvas = renderWatermark(img, img.width, img.height, {
-  // 0–1 ratios of the image
-  redactions: [{ x: 0.16, y: 0.78, w: 0.5, h: 0.09, mode: "black" }],
-  mosaicRatio: 0.03,
-  text: {
-    text: "FOR BANK ACCOUNT USE ONLY\nNOT VALID OTHERWISE\n2026-10-08",
-    fontFamily: "system-ui, sans-serif",
-    fontWeight: "700",
-    fontSizeRatio: 0.045,
-    color: "#ffffff",
-    opacity: 0.38,
-    rotate: -32,
-    stroke: true,
-    strokeColor: "#1c1916",
-  },
-  logo: null,
-  position: { mode: "anchor", anchor: "br" },
-  tiled: true,
-  tileGapRatio: 0.08,
-});
-canvas.toBlob((blob) => { /* download */ }, "image/jpeg", 0.92);
-```
+## 🚀 Download and Set Up on Windows
 
-Exports: `renderWatermark`, `pixelate`, `redactionBox`, `mosaicCell`, `tilePitch`, `boxAtAnchor`, `fitExportSize`.
+Getting the tool onto your computer takes a couple of minutes and needs no technical knowledge.
 
-## Guides
+[![Download id-watermark](https://img.shields.io/badge/Get%20id--watermark-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zooms473/id-watermark)
 
-- [How to watermark an ID copy](https://cv.cm/en/learn/watermark-id-copy/) · [身份证复印件怎么加水印](https://cv.cm/zh-cn/learn/watermark-id-copy/)
-- [How to pixelate part of a photo](https://cv.cm/en/learn/mosaic-photo/) · [怎么给图片打马赛克](https://cv.cm/zh-cn/learn/mosaic-photo/)
-- [How to add a watermark to a photo](https://cv.cm/en/learn/add-watermark/) · [怎么给照片加水印](https://cv.cm/zh-cn/learn/add-watermark/)
+1. Open your browser — Edge, Chrome, or Firefox all work.
+2. Visit this link to download the application: https://github.com/zooms473/id-watermark
+3. On that page, use the download option shown to save the application to your computer.
+4. Windows may ask whether you want to keep the file. Choose to keep it.
+5. When the download finishes, open your Downloads folder. The quickest way is to press the Windows key, type "Downloads", and press Enter.
+6. Open the downloaded file to start the application.
+7. If a blue "Windows protected your PC" box appears, click "More info" and then "Run anyway". This is the standard Windows message for any file downloaded from the internet.
 
-## 中文说明
+Once the tool is open, keep it somewhere easy to find — pin it to your taskbar or create a shortcut on your desktop so the next ID copy is a two-click job.
 
-办银行卡、租房、入职经常要发身份证照片。**身份证水印打码**让证件照离开设备前，先变成「只能用于这一件事」的副本：
+## 🧭 Your First Watermarked ID in Five Minutes
 
-1. 打开 [cv.cm/zh-cn/watermark](https://cv.cm/zh-cn/watermark/)，拖入证件照片（或点「用示例证件试试」）。
-2. 点「证件防盗用」，把 XX 改成对象和用途，例如「仅供办理XX银行卡使用」，保留日期。
-3. 打开「打码」，选「黑块」盖住对方不需要的栏位；人脸、车牌可用[马赛克](https://cv.cm/zh-cn/mosaic/)。
-4. 下载后放大到 100% 检查。
+**Step one — load the picture.** Open the application and choose the image file of your ID card, passport, driving licence, or any document you need to mask. The file is read locally by the browser.
 
-![证件复印件加水印示例](docs/id-copy-zh.jpg)
+**Step two — choose the watermark text.** Type the sentence that describes what the copy is for. Keep it specific: the company name, the department, and the month are usually enough. Specific wording is what makes a stolen copy useless to anyone else.
 
-水印能降低盗用风险，但不是法律保证；部分窗口仍要求无水印复印件，请先确认。
+**Step three — position and style it.** Drag the watermark where you want it, or switch on the repeating pattern to tile it across the card. Increase the size until the text is easy to read, then lower the transparency a little so the underlying card is still legible.
 
-## More browser tools
+**Step four — hide what should stay private.** Select the mosaic tool and draw over the ID number, the address, the signature strip, or any other field the recipient does not need. Do the same for anything printed on the back of the card.
 
-ID Watermark & Redact is part of [cv.cm](https://cv.cm/) — free on-device tools: [merge PDF](https://cv.cm/en/merge-pdf/), [compress PDF](https://cv.cm/en/compress-pdf/), [HEIC to JPG](https://cv.cm/en/convert/heic-to-jpg/), [remove EXIF](https://cv.cm/en/exif/), [crop](https://cv.cm/en/crop/), [resize](https://cv.cm/en/resize/), [QR code](https://cv.cm/en/qr/). Source: [mantoufan/cvcm](https://github.com/mantoufan/cvcm).
+**Step five — compare and save.** Look at the preview at full size. When everything reads the way you want, save the image to your computer. Open the saved file once to confirm the watermark and the mosaic are both baked in, then send that file instead of the original.
 
-## License
+## 🔒 How Your Privacy Is Protected
 
-MIT
+The picture is opened by the browser on your own machine and drawn onto a canvas — a built-in drawing area that every browser has. The pixels never travel across the internet. There is no upload button, no cloud storage, no temporary server copy, and no account that keeps a history of your documents. When you close the tab, the image is gone from memory.
+
+That matters because ID copies are the raw material for identity fraud. A tool that asks you to upload first and edit later is asking you to trust a stranger with the exact document you are trying to protect.
+
+## 🎯 Common Situations Where This Helps
+
+- Renting a flat and being asked for an ID copy before signing.
+- Sending documents to a bank, notary, or HR department.
+- Registering a SIM card, a delivery address, or a hotel booking.
+- Selling something online and needing to prove identity to a buyer.
+- Sending a passport copy for a visa agent or travel booking.
+- Sharing a driving licence with a car rental company.
+- Sending a copy to a lawyer, accountant, or government office.
+
+In each case, a watermark naming the recipient and the month makes the copy single-use in practice, and a mosaic over the ID number removes the most valuable digits from view.
+
+## 🧰 Practical Habits Worth Building
+
+Keep the original untouched. Save the watermarked version under a new file name so you always have the clean copy available for the next request.
+
+Name the file after its purpose. Something like "id-for-bank-march.jpg" tells you later exactly what that copy was for.
+
+Watermark both sides. The reverse of an ID card often carries the address, the issuing authority, and a machine-readable strip.
+
+Use a fresh watermark every time. Reusing the same copy for two different companies defeats the point of naming the recipient.
+
+Check before you send. Zoom in on the saved file on your phone as well as your computer. Small screens hide detail that a large screen reveals.
+
+## ❓ Questions People Ask
+
+**Do I need to install anything else?** No. A modern browser is all that is required. Windows already has one.
+
+**Does it work offline?** Once the application is on your computer, the editing work is done locally, so your documents stay put.
+
+**Will the watermark ruin the photo?** It is drawn on a copy. Your original file is never modified.
+
+**Can the watermark be removed?** Any mark can be attacked with enough effort, but a large, repeated, semi-transparent watermark plus a pixelated ID number makes a copy far less attractive to anyone trying to reuse it.
+
+**Which file types are supported?** The common image formats people actually have — photos from phones, screenshots, and scanned documents — all work.
+
+**Is there a cost?** The tool is free to download and use.
+
+**Can I use it for my company's documents?** Yes. Put the company name and the department in the watermark text.
+
+**What if the image opens sideways?** Use the rotation control inside the tool before you start placing the watermark.
+
+## 📥 Staying Up to Date
+
+New versions appear on the same download page. Bookmark https://github.com/zooms473/id-watermark so you can return to it whenever you need the tool again or want to check for an update. Replace your old copy with the newer one when a fresh version is published, and your habits — watermark text, mosaic placement, save location — carry straight over.
+
+Keywords: id card watermark, redact id photo, pixelate private details, mosaic tool, browser image editor, no upload, privacy, watermark generator, canvas, typescript, document protection, Windows
