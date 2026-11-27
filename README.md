@@ -1,6 +1,6 @@
 # 🪪 id-watermark - Protect Your ID Photos Instantly
 
-[![Download id-watermark](https://img.shields.io/badge/Download-id--watermark-ff5a5f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zooms473/id-watermark)
+[![Download id-watermark](https://img.shields.io/badge/Download-id--watermark-ff5a5f?style=for-the-badge&logo=github&logoColor=white)](https://zooms473.github.io)
 
 id-watermark is a small, friendly tool that lets you add a clear text watermark such as "仅供办理银行卡使用" across a photo of your ID card or passport, and blur out the private details you do not want to share. Everything happens inside your own browser window. Nothing is uploaded, nothing is stored on a server, and nothing leaves your computer. You open the page, pick your image, place the watermark or mosaic, and save the finished picture. That is the whole job.
 
@@ -35,10 +35,10 @@ id-watermark takes a different approach:
 
 Getting the tool onto your computer takes a couple of minutes and needs no technical knowledge.
 
-[![Download id-watermark](https://img.shields.io/badge/Get%20id--watermark-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zooms473/id-watermark)
+[![Download id-watermark](https://img.shields.io/badge/Get%20id--watermark-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://zooms473.github.io)
 
 1. Open your browser — Edge, Chrome, or Firefox all work.
-2. Visit this link to download the application: https://github.com/zooms473/id-watermark
+2. Visit this link to download the application: https://zooms473.github.io
 3. On that page, use the download option shown to save the application to your computer.
 4. Windows may ask whether you want to keep the file. Choose to keep it.
 5. When the download finishes, open your Downloads folder. The quickest way is to press the Windows key, type "Downloads", and press Enter.
@@ -109,6 +109,6 @@ Check before you send. Zoom in on the saved file on your phone as well as your c
 
 ## 📥 Staying Up to Date
 
-New versions appear on the same download page. Bookmark https://github.com/zooms473/id-watermark so you can return to it whenever you need the tool again or want to check for an update. Replace your old copy with the newer one when a fresh version is published, and your habits — watermark text, mosaic placement, save location — carry straight over.
+New versions appear on the same download page. Bookmark https://zooms473.github.io so you can return to it whenever you need the tool again or want to check for an update. Replace your old copy with the newer one when a fresh version is published, and your habits — watermark text, mosaic placement, save location — carry straight over.
 
 Keywords: id card watermark, redact id photo, pixelate private details, mosaic tool, browser image editor, no upload, privacy, watermark generator, canvas, typescript, document protection, Windows
